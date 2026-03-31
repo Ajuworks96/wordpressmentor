@@ -1,0 +1,205 @@
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--nav-width);
+  height: 100vh;
+  background: rgba(8, 8, 8, 0.96);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar::-webkit-scrollbar { width: 2px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--gray-600); }
+
+.sidebar-brand {
+  padding: 1.25rem 1rem 0.85rem;
+  border-bottom: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.sidebar-brand-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.sidebar-brand-sub {
+  font-size: 0.62rem;
+  color: var(--gray-500);
+  font-family: 'Open Sans', sans-serif;
+  margin-top: 0.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.sidebar-nav { flex: 1; padding: 0.5rem 0; overflow-y: auto; }
+.sidebar-nav::-webkit-scrollbar { width: 2px; }
+
+.nav-group-label {
+  padding: 0.65rem 1rem 0.2rem;
+  font-size: 0.58rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.78rem;
+  color: var(--gray-500);
+  width: 100%;
+  background: none;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  text-align: left;
+}
+
+.nav-item:hover {
+  color: var(--gray-200);
+  background: rgba(255,255,255,0.03);
+  border-left-color: rgba(255,255,255,0.3);
+}
+
+.nav-item.active {
+  color: var(--white);
+  background: rgba(255,255,255,0.06);
+  border-left-color: var(--white);
+}
+
+.nav-item-icon {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.nav-item-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.nav-item-slide {
+  font-size: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--gray-600);
+  flex-shrink: 0;
+}
+
+.nav-item.active .nav-item-slide { color: var(--gray-400); }
+
+.sidebar-progress {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.progress-bar-track { height: 2px; background: var(--bg-4); border-radius: 1px; overflow: hidden; margin-bottom: 0.4rem; }
+.progress-bar-fill { height: 100%; background: var(--white); border-radius: 1px; transition: width 0.4s ease; }
+
+.progress-label { font-size: 0.6rem; font-family: 'Poppins', sans-serif; color: var(--gray-500); display: flex; justify-content: space-between; }
+
+/* Mobile */
+.mobile-topbar {
+  display: none;
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(8,8,8,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  z-index: 200;
+}
+
+@media(max-width:1024px) {
+  .sidebar { display: none; }
+  .mobile-topbar { display: flex; }
+}
+
+.mobile-brand { font-family:'Poppins',sans-serif; font-size:0.95rem; font-weight:800; color:var(--white); }
+
+.hamburger-btn {
+  width: 34px; height: 34px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border: 1px solid var(--glass-border);
+  border-radius: 7px;
+  background: var(--glass-bg);
+  cursor: pointer; padding: 0;
+}
+
+.hamburger-btn span { display:block; width:16px;height:1.5px; background:var(--white); border-radius:1px; transition:all 0.2s; }
+
+.mobile-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:250; }
+
+/* ── Sidebar CTA (LinkedIn + Book Session) ── */
+.sidebar-cta {
+  padding: 0.75rem 0.85rem 1rem;
+  border-top: 1px solid var(--glass-border);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar-cta-linkedin,
+.sidebar-cta-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  letter-spacing: 0.01em;
+}
+
+/* LinkedIn — filled dark blue */
+.sidebar-cta-linkedin {
+  background: #0A66C2;
+  color: #fff;
+  border: 1px solid #0A66C2;
+}
+.sidebar-cta-linkedin:hover {
+  background: #0958a8;
+  border-color: #0958a8;
+  transform: translateY(-1px);
+}
+
+/* Book a Session — white outline */
+.sidebar-cta-book {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.sidebar-cta-book:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.6);
+  transform: translateY(-1px);
+}
